@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-green: #034039;
+  --color-card-bg: #023530;
+  --color-gold: #b4832b;
+  --color-gold-light: #e7aa51;
+  --color-gold-bright: #ffe499;
+  --color-gold-dark: #8d5a1b;
+  --color-gold-medium: #ac7031;
+
+  --font-pinyon: var(--font-pinyon-script), cursive;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+:root {
+  --gradient-title: linear-gradient(
+    180deg,
+    #e7aa51 0%,
+    #ffe499 25%,
+    #8d5a1b 50%,
+    #e7aa51 75%,
+    #ac7031 100%
+  );
+}
+
+@layer utilities {
+  .text-gradient-title {
+    background: var(--gradient-title);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+body {
+  background-color: #034039;
+  color: #b4832b;
+  font-family: var(--font-sans);
+}
