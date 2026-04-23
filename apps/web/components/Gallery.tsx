@@ -5,13 +5,13 @@ const products = [
     src: "/images/black-olives.jpeg",
     name: "Black Olives",
     excerpt:
-      "Sun-dried black olives from the hills of Afrin, packed with rich, earthy flavor.",
+      "Black olives from the hills of Afrin, packed with rich, earthy flavor.",
   },
   {
     src: "/images/red-pepper-paste.jpg",
     name: "Red Pepper Paste",
     excerpt:
-      "Slow-roasted red peppers blended into a bold, aromatic paste. 100% natural.",
+      "Sun-dried red peppers blended into a bold, aromatic paste. 100% natural.",
   },
   {
     src: "/images/olive-oil-tins.jpg",
@@ -29,13 +29,13 @@ const products = [
     src: "/images/pomegranate-molasses.jpg",
     name: "Pomegranate Molasses",
     excerpt:
-      "Rich, tangy syrup crafted from sun-ripened pomegranates. A Levantine pantry staple.",
+      "A rich, tangy syrup made by pressing fresh pomegranates into juice, then slowly reducing it to a thick, deeply flavored concentrate",
   },
   {
     src: "/images/marinated-olives.jpg",
-    name: "Marinated Olive Varieties",
+    name: "Tomato Paste",
     excerpt:
-      "Hand-picked green olives marinated with herbs, peppers, and Levantine spices.",
+      "Natural tomato paste from the mountains of Afrin — thick texture and rich flavor.",
   },
   {
     src: "/images/product-range.jpg",
@@ -45,9 +45,9 @@ const products = [
   },
   {
     src: "/images/stuffed-green-olives.jpg",
-    name: "Stuffed Green Olives",
+    name: "Freekeh",
     excerpt:
-      "Plump green olives stuffed with peppers and pickled vegetables, preserved in brine.",
+      "Traditional fire-roasted freekeh — rich, smoky flavor.",
   },
   {
     src: "/images/green-olives.jpg",
