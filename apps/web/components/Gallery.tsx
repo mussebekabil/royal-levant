@@ -3,51 +3,33 @@ import GalleryCard from "./GalleryCard";
 const products = [
   {
     src: "/images/black-olives.jpeg",
-    name: "Black Olives",
+    name: "Black Olives 2KG",
     excerpt:
       "Black olives from the hills of Afrin, packed with rich, earthy flavor.",
   },
   {
-    src: "/images/red-pepper-paste.jpg",
-    name: "Red Pepper Paste",
+    src: "/images/tomato-paste.jpg",
+    name: "Tomato Paste 1KG",
     excerpt:
-      "Sun-dried red peppers blended into a bold, aromatic paste. 100% natural.",
-  },
-  {
-    src: "/images/olive-oil-tins.jpg",
-    name: "Natural Virgin Olive Oil",
-    excerpt:
-      "Cold-pressed from hand-picked olives — pure, unfiltered, and deeply golden.",
-  },
-  {
-    src: "/images/extra-virgin-olive-oil.jpg",
-    name: "Extra Virgin Olive Oil",
-    excerpt:
-      "Al-Dhahab Al-Akhdar — green gold from ancient Levantine olive groves.",
+    "Natural tomato paste from the mountains of Afrin — thick texture and rich flavor.",
   },
   {
     src: "/images/pomegranate-molasses.jpg",
-    name: "Pomegranate Molasses",
+    name: "Pomegranate Molasses 750G",
     excerpt:
-      "A rich, tangy syrup made by pressing fresh pomegranates into juice, then slowly reducing it to a thick, deeply flavored concentrate",
+    "A rich, tangy syrup made by pressing fresh pomegranates into juice, then slowly reducing it to a thick, deeply flavored concentrate",
   },
   {
-    src: "/images/marinated-olives.jpg",
-    name: "Tomato Paste",
+    src: "/images/extra-virgin-olive-oil.jpg",
+    name: "Olive Oil 3L",
     excerpt:
-      "Natural tomato paste from the mountains of Afrin — thick texture and rich flavor.",
+    "Al-Dhahab Al-Akhdar — green gold from ancient Levantine olive groves.",
   },
   {
-    src: "/images/product-range.jpg",
-    name: "Product Range",
+    src: "/images/freekeh.jpg",
+    name: "Freekeh 900G",
     excerpt:
-      "Za'atar, ground sumac, pomegranate molasses, and olive oil — the heart of Levantine cuisine.",
-  },
-  {
-    src: "/images/stuffed-green-olives.jpg",
-    name: "Freekeh",
-    excerpt:
-      "Traditional fire-roasted freekeh — rich, smoky flavor.",
+    "Traditional fire-roasted freekeh — rich, smoky flavor.",
   },
   {
     src: "/images/green-olives.jpg",
@@ -55,6 +37,18 @@ const products = [
     excerpt:
       "Fresh-picked from centuries-old olive trees at the Hanin Jibal Afrin stone press.",
   },
+  {
+    src: "/images/olive-oil-tins.jpg",
+    name: "Olive Oil 5L",
+    excerpt:
+      "Olive oil from the ancient groves of Afrin, pressed with care to preserve its rich, fruity flavor and vibrant green color.",
+  },
+  {
+    src: "/images/red-pepper-paste.jpg",
+    name: "Red Pepper Paste 1KG",
+    excerpt:
+      "Sun-dried red peppers blended into a bold, aromatic paste. 100% natural.",
+  }
 ];
 
 export default function Gallery() {
