@@ -4,12 +4,16 @@ interface GalleryCardProps {
   src: string;
   name: string;
   excerpt: string;
+  onClick?: () => void;
 }
 
-export default function GalleryCard({ src, name, excerpt }: GalleryCardProps) {
+export default function GalleryCard({ src, name, excerpt, onClick }: GalleryCardProps) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-sm border border-gold/25 bg-card-bg transition-all duration-300 hover:border-gold/70 hover:scale-[1.02] hover:shadow-lg hover:shadow-black/40">
-      <div className="relative aspect-[4/3] overflow-hidden">
+    <article
+      onClick={onClick}
+      className="group flex flex-col overflow-hidden rounded-sm border border-gold/25 bg-card-bg transition-all duration-300 hover:border-gold/70 hover:scale-[1.02] hover:shadow-lg hover:shadow-black/40 cursor-pointer"
+    >
+      <div className="relative aspect-[4/4] overflow-hidden">
         <Image
           src={src}
           alt={name}
