@@ -1,5 +1,3 @@
-import Ornament from "./Ornament";
-
 export default function Header() {
   return (
     <header className="w-full bg-brand-green pt-6 pb-4">
@@ -8,8 +6,7 @@ export default function Header() {
       <div className="w-full h-px bg-gradient-to-r from-transparent via-gold-light/40 to-transparent mb-5" />
 
       {/* Brand row */}
-      <div className="flex items-center justify-between px-8 md:px-16 max-w-6xl mx-auto">
-        <Ornament />
+      <div className="flex items-center justify-center px-8 md:px-16 max-w-6xl  mx-auto">
         <div className="flex flex-col items-center gap-1 text-center">
           <h1
             className="text-gradient-title font-pinyon tracking-wide"
@@ -21,7 +18,6 @@ export default function Header() {
             Authentic Levantine Flavours
           </p>
         </div>
-        <Ornament flip />
       </div>
 
       {/* Contact row */}
