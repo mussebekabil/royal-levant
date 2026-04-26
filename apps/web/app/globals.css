@@ -16,11 +16,11 @@
 :root {
   --gradient-title: linear-gradient(
     180deg,
-    #e7aa51 0%,
-    #ffe499 25%,
-    #8d5a1b 50%,
-    #e7aa51 75%,
-    #ac7031 100%
+    #e7aa51 20%,
+    #ffe499 40%,
+    #8d5a1b 60%,
+    #e7aa51 80%,
+    #ac7031 90%
   );
 }
 

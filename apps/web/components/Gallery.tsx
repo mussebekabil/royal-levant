@@ -27,7 +27,7 @@ const products = [
     src: "/images/extra-virgin-olive-oil.jpg",
     name: "Olive Oil 3L",
     excerpt:
-    "Al-Dhahab Al-Akhdar — green gold from ancient Levantine olive groves.",
+    "Al-Dhahab Al-Akhdar — green gold from ancient Afrin olive groves.",
   },
   {
     src: "/images/freekeh.jpg",
