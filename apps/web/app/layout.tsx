@@ -25,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${pinyonScript.variable}`}>
+    <html lang="en" className={`${inter.variable} ${pinyonScript.variable}`} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col bg-brand-green">
         {children}
       </body>

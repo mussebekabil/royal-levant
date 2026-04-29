@@ -12,7 +12,7 @@ export default function Hero() {
 
       <h2
         className="text-gradient-title font-pinyon leading-tight mb-4"
-        style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}
+        style={{ padding: "0 1em", fontSize: "clamp(2rem, 5vw, 3.5rem)" }}
       >
         Authentic Flavours of the Levant
       </h2>
