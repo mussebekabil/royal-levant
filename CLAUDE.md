@@ -35,7 +35,7 @@ royal-levant/
 
 | Token | Value |
 |---|---|
-| Background | `#034039` (dark green) |
+| Background | `#000000` (black) |
 | Primary text | `#b4832b` (gold) |
 | Title gradient | `linear-gradient(180deg, #e7aa51, #ffe499, #8d5a1b, #e7aa51, #ac7031)` |
 | Title font | Pinyon Script, 32.5px base |

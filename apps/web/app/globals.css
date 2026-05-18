@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-green: #034039;
-  --color-card-bg: #023530;
+  --color-brand-green: #000000;
+  --color-card-bg: #191919;
   --color-gold: #b4832b;
   --color-gold-light: #e7aa51;
   --color-gold-bright: #ffe499;
@@ -34,7 +34,7 @@
 }
 
 body {
-  background-color: #034039;
+  background-color: #000000;
   color: #b4832b;
   font-family: var(--font-sans);
 }

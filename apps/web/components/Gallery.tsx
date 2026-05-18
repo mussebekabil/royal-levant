@@ -66,7 +66,7 @@ function ProductModal({ product, onClose }: { product: Product; onClose: () => v
     >
       <div
         className="relative flex flex-row w-full max-w-4xl rounded-sm border border-gold/40 overflow-hidden"
-        style={{ backgroundColor: "#034039", height: "clamp(360px, 60vh, 750px)" }}
+        style={{ backgroundColor: "#000000", height: "clamp(360px, 60vh, 750px)" }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
