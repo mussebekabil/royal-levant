@@ -1,3 +1,5 @@
+import CategoryNav from "@/components/CategoryNav";
+
 export default function Header() {
   return (
     <header className="w-full bg-brand-green pt-6 pb-4">
@@ -55,6 +57,7 @@ export default function Header() {
       {/* Decorative bottom border */}
       <div className="w-full h-px bg-gradient-to-r from-transparent via-gold-light/40 to-transparent mt-5 mb-1" />
       <div className="w-full h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+      <CategoryNav />
     </header>
   );
 }

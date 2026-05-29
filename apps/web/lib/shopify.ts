@@ -1,3 +1,5 @@
+import { PRODUCTS_QUERY, COLLECTION_PRODUCTS_QUERY } from "./queries";
+
 const domain = process.env.SHOPIFY_STORE_DOMAIN;
 const accessToken = process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN;
 const apiVersion = "2024-10";
@@ -55,41 +57,23 @@ export async function shopifyFetch<T>({ query, variables }: ShopifyFetchOptions)
   return json.data;
 }
 
-const PRODUCTS_QUERY = `
-  query Products($first: Int!) {
-    products(first: $first) {
-      edges {
-        node {
-          id
-          title
-          description
-          handle
-          images(first: 1) {
-            edges {
-              node {
-                url
-                altText
-              }
-            }
-          }
-          priceRange {
-            minVariantPrice {
-              amount
-              currencyCode
-            }
-          }
-        }
-      }
-    }
-  }
-`;
 
-export async function getProducts(first = 12): Promise<ShopifyProduct[]> {
+export async function getProducts(first = 24): Promise<ShopifyProduct[]> {
   const data = await shopifyFetch<{
     products: { edges: Array<{ node: ShopifyProduct }> };
   }>({ query: PRODUCTS_QUERY, variables: { first } });
 
   return data.products.edges.map((edge) => edge.node);
+}
+
+
+
+export async function getCollectionProducts(handle: string, first = 24): Promise<ShopifyProduct[]> {
+  const data = await shopifyFetch<{
+    collection: { products: { edges: Array<{ node: ShopifyProduct }> } } | null;
+  }>({ query: COLLECTION_PRODUCTS_QUERY, variables: { handle, first } });
+
+  return data.collection?.products.edges.map((edge) => edge.node) ?? [];
 }
 
 export function isShopifyConfigured(): boolean {
