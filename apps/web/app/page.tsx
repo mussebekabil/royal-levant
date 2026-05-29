@@ -5,7 +5,6 @@ import ProductCard from "@/components/ProductCard";
 import { getProducts, isShopifyConfigured } from "@/lib/shopify";
 
 export default async function Home() {
-  console.log("Fetching products...", isShopifyConfigured() ? "Shopify is configured." : "Shopify is NOT configured.");
   const products = isShopifyConfigured() ? await getProducts(24) : [];
 
   return (
