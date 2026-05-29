@@ -1,4 +1,13 @@
-import { PRODUCTS_QUERY, COLLECTION_PRODUCTS_QUERY, PRODUCT_QUERY } from "./queries";
+import {
+  PRODUCTS_QUERY,
+  COLLECTION_PRODUCTS_QUERY,
+  PRODUCT_QUERY,
+  GET_CART_QUERY,
+  CREATE_CART_MUTATION,
+  ADD_CART_LINE_MUTATION,
+  UPDATE_CART_LINE_MUTATION,
+  REMOVE_CART_LINE_MUTATION,
+} from "./queries";
 
 const domain = process.env.SHOPIFY_STORE_DOMAIN;
 const accessToken = process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN;
@@ -100,4 +109,76 @@ export async function getProduct(handle: string): Promise<ShopifyProductDetail |
 
 export function isShopifyConfigured(): boolean {
   return Boolean(domain && accessToken);
+}
+
+// ---------------------------------------------------------------------------
+// Cart types
+// ---------------------------------------------------------------------------
+
+export type CartLineItem = {
+  id: string;
+  quantity: number;
+  cost: {
+    totalAmount: { amount: string; currencyCode: string };
+  };
+  merchandise: {
+    id: string;
+    title: string;
+    product: { title: string; handle: string };
+    image: { url: string; altText: string | null } | null;
+    price: { amount: string; currencyCode: string };
+  };
+};
+
+export type Cart = {
+  id: string;
+  checkoutUrl: string;
+  cost: {
+    subtotalAmount: { amount: string; currencyCode: string };
+  };
+  lines: { edges: Array<{ node: CartLineItem }> };
+};
+
+// ---------------------------------------------------------------------------
+// Cart API functions
+// ---------------------------------------------------------------------------
+
+export async function getCart(cartId: string): Promise<Cart | null> {
+  const data = await shopifyFetch<{ cart: Cart | null }>({
+    query: GET_CART_QUERY,
+    variables: { cartId },
+  });
+  return data.cart;
+}
+
+export async function createCart(variantId: string, quantity: number): Promise<Cart | null> {
+  const data = await shopifyFetch<{ cartCreate: { cart: Cart | null } }>({
+    query: CREATE_CART_MUTATION,
+    variables: { variantId, quantity },
+  });
+  return data.cartCreate.cart;
+}
+
+export async function addCartLine(cartId: string, variantId: string, quantity: number): Promise<Cart | null> {
+  const data = await shopifyFetch<{ cartLinesAdd: { cart: Cart | null } }>({
+    query: ADD_CART_LINE_MUTATION,
+    variables: { cartId, variantId, quantity },
+  });
+  return data.cartLinesAdd.cart;
+}
+
+export async function updateCartLine(cartId: string, lineId: string, quantity: number): Promise<Cart | null> {
+  const data = await shopifyFetch<{ cartLinesUpdate: { cart: Cart | null } }>({
+    query: UPDATE_CART_LINE_MUTATION,
+    variables: { cartId, lineId, quantity },
+  });
+  return data.cartLinesUpdate.cart;
+}
+
+export async function removeCartLine(cartId: string, lineId: string): Promise<Cart | null> {
+  const data = await shopifyFetch<{ cartLinesRemove: { cart: Cart | null } }>({
+    query: REMOVE_CART_LINE_MUTATION,
+    variables: { cartId, lineId },
+  });
+  return data.cartLinesRemove.cart;
 }

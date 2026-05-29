@@ -1,6 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import Header from "@/components/Header";
 
+jest.mock("@/components/CartButton", () => ({
+  __esModule: true,
+  default: () => <button aria-label="Shopping cart">Cart</button>,
+}));
+
 describe("Header", () => {
   it("renders the Royal Levant brand name", () => {
     render(<Header />);
@@ -24,10 +29,9 @@ describe("Header", () => {
     expect(mailLink).toHaveAttribute("href", "mailto:info@royallevant.com");
   });
 
-  it("renders the cart link", () => {
+  it("renders the cart button", () => {
     render(<Header />);
-    const cartLink = screen.getByRole("link", { name: /shopping cart/i });
-    expect(cartLink).toHaveAttribute("href", "/cart");
+    expect(screen.getByRole("button", { name: /shopping cart/i })).toBeInTheDocument();
   });
 
   it("renders the category navigation", () => {

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Pinyon_Script } from "next/font/google";
 import "./globals.css";
+import { CartProvider } from "@/components/CartContext";
+import CartDrawer from "@/components/CartDrawer";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -27,7 +29,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${pinyonScript.variable}`} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col bg-brand-green">
-        {children}
+        <CartProvider>
+          {children}
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );

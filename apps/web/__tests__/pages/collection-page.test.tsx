@@ -7,6 +7,11 @@ jest.mock("@/lib/shopify", () => ({
   isShopifyConfigured: jest.fn(() => true),
 }));
 
+jest.mock("@/components/CartButton", () => ({
+  __esModule: true,
+  default: () => null,
+}));
+
 import { getCollectionProducts, isShopifyConfigured } from "@/lib/shopify";
 
 const mockGetCollection = getCollectionProducts as jest.Mock;

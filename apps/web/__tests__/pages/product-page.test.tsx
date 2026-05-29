@@ -14,6 +14,23 @@ jest.mock("@/app/actions/cart", () => ({
   addToCart: jest.fn(),
 }));
 
+jest.mock("@/components/CartButton", () => ({
+  __esModule: true,
+  default: () => null,
+}));
+
+jest.mock("@/components/CartContext", () => ({
+  useCart: () => ({
+    cart: null,
+    setCart: jest.fn(),
+    isOpen: false,
+    openCart: jest.fn(),
+    closeCart: jest.fn(),
+    itemCount: 0,
+  }),
+  CartProvider: ({ children }: { children: React.ReactNode }) => children,
+}));
+
 import { getProduct, isShopifyConfigured } from "@/lib/shopify";
 import { notFound } from "next/navigation";
 
