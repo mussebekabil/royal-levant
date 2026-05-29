@@ -1,4 +1,7 @@
 export default function Footer() {
+  const storeDomain = process.env.SHOPIFY_STORE_DOMAIN;
+  const accountUrl = storeDomain ? `https://${storeDomain}/account` : null;
+
   return (
     <footer className="w-full bg-card-bg border-t border-gold/20">
       {/* Decorative border */}
@@ -26,6 +29,17 @@ export default function Footer() {
           >
             info@royallevant.com
           </a>
+          {accountUrl && (
+            <>
+              <span className="text-gold/30">•</span>
+              <a
+                href={accountUrl}
+                className="hover:text-gold transition-colors"
+              >
+                My Account
+              </a>
+            </>
+          )}
         </div>
 
         <p className="text-gold/40 text-xs tracking-widest uppercase">

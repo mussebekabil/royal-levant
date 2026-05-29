@@ -29,4 +29,29 @@ describe("Footer", () => {
     render(<Footer />);
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
+
+  describe("My Account link", () => {
+    const originalDomain = process.env.SHOPIFY_STORE_DOMAIN;
+
+    afterEach(() => {
+      if (originalDomain === undefined) {
+        delete process.env.SHOPIFY_STORE_DOMAIN;
+      } else {
+        process.env.SHOPIFY_STORE_DOMAIN = originalDomain;
+      }
+    });
+
+    it("renders a My Account link pointing to the Shopify customer portal when store domain is set", () => {
+      process.env.SHOPIFY_STORE_DOMAIN = "test-store.myshopify.com";
+      render(<Footer />);
+      const link = screen.getByRole("link", { name: /my account/i });
+      expect(link).toHaveAttribute("href", "https://test-store.myshopify.com/account");
+    });
+
+    it("does not render a My Account link when store domain is not set", () => {
+      delete process.env.SHOPIFY_STORE_DOMAIN;
+      render(<Footer />);
+      expect(screen.queryByRole("link", { name: /my account/i })).not.toBeInTheDocument();
+    });
+  });
 });

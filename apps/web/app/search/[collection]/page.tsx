@@ -1,9 +1,15 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
-import { getCollectionProducts, isShopifyConfigured } from "@/lib/shopify";
+import { getCollectionProducts, getProductsByType, isShopifyConfigured } from "@/lib/shopify";
 
 const COLLECTION_LABELS: Record<string, string> = {
+  olives: "Olives",
+  "olive-oil": "Olive Oil",
+  "condiments-pastes": "Condiments & Pastes",
+};
+
+const COLLECTION_PRODUCT_TYPES: Record<string, string> = {
   olives: "Olives",
   "olive-oil": "Olive Oil",
   "condiments-pastes": "Condiments & Pastes",
@@ -21,10 +27,13 @@ export default async function CollectionPage({
   const { collection } = await params;
   const label = COLLECTION_LABELS[collection] ?? "Products";
 
-  const products =
-    collection in COLLECTION_LABELS && isShopifyConfigured()
-      ? await getCollectionProducts(collection)
-      : [];
+  let products: Awaited<ReturnType<typeof getCollectionProducts>> = [];
+  if (collection in COLLECTION_LABELS && isShopifyConfigured()) {
+    products = await getCollectionProducts(collection);
+    if (products.length === 0) {
+      products = await getProductsByType(COLLECTION_PRODUCT_TYPES[collection]);
+    }
+  }
 
   return (
     <>

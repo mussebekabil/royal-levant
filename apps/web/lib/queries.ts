@@ -89,6 +89,37 @@ export const COLLECTION_PRODUCTS_QUERY = `
   }
 `;
 
+export const PRODUCTS_BY_TYPE_QUERY = `
+  query ProductsByType($first: Int!, $query: String!) {
+    products(first: $first, query: $query) {
+      edges {
+        node {
+          id
+          title
+          description
+          handle
+          productType
+          tags
+          images(first: 1) {
+            edges {
+              node {
+                url
+                altText
+              }
+            }
+          }
+          priceRange {
+            minVariantPrice {
+              amount
+              currencyCode
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
 const CART_FIELDS = `
   id
   checkoutUrl

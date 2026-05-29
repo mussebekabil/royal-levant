@@ -153,4 +153,44 @@ describe('CartDrawer', () => {
     const dialog = screen.getByRole('dialog', { name: /shopping cart/i });
     expect(dialog.className).toContain('translate-x-full');
   });
+
+  describe('checkout', () => {
+    it('checkout link is an anchor tag that navigates to Shopify hosted checkout', () => {
+      mockUseCart.mockReturnValue(defaultContext());
+      render(<CartDrawer />);
+      const link = screen.getByRole('link', { name: /proceed to checkout/i });
+      // Must be a plain <a> so the browser performs a full navigation to Shopify
+      expect(link.tagName).toBe('A');
+      expect(link).toHaveAttribute('href', mockCart.checkoutUrl);
+    });
+
+    it('does not render the checkout button when cart is empty', () => {
+      mockUseCart.mockReturnValue(
+        defaultContext({ cart: { ...mockCart, lines: { edges: [] } }, itemCount: 0 })
+      );
+      render(<CartDrawer />);
+      expect(screen.queryByRole('link', { name: /proceed to checkout/i })).not.toBeInTheDocument();
+    });
+
+    it('does not render the checkout button when cart is null', () => {
+      mockUseCart.mockReturnValue(defaultContext({ cart: null, itemCount: 0 }));
+      render(<CartDrawer />);
+      expect(screen.queryByRole('link', { name: /proceed to checkout/i })).not.toBeInTheDocument();
+    });
+
+    it('shows a backdrop overlay when the drawer is open', () => {
+      mockUseCart.mockReturnValue(defaultContext({ isOpen: true }));
+      render(<CartDrawer />);
+      expect(document.querySelector('[aria-hidden="true"]')).toBeInTheDocument();
+    });
+
+    it('calls closeCart when the backdrop is clicked', () => {
+      const closeCart = jest.fn();
+      mockUseCart.mockReturnValue(defaultContext({ closeCart, isOpen: true }));
+      render(<CartDrawer />);
+      const backdrop = document.querySelector('[aria-hidden="true"]') as HTMLElement;
+      fireEvent.click(backdrop);
+      expect(closeCart).toHaveBeenCalledTimes(1);
+    });
+  });
 });

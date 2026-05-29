@@ -1,6 +1,7 @@
 import {
   PRODUCTS_QUERY,
   COLLECTION_PRODUCTS_QUERY,
+  PRODUCTS_BY_TYPE_QUERY,
   PRODUCT_QUERY,
   GET_CART_QUERY,
   CREATE_CART_MUTATION,
@@ -98,6 +99,14 @@ export async function getCollectionProducts(handle: string, first = 24): Promise
   }>({ query: COLLECTION_PRODUCTS_QUERY, variables: { handle, first } });
 
   return data.collection?.products.edges.map((edge) => edge.node) ?? [];
+}
+
+export async function getProductsByType(productType: string, first = 24): Promise<ShopifyProduct[]> {
+  const data = await shopifyFetch<{
+    products: { edges: Array<{ node: ShopifyProduct }> };
+  }>({ query: PRODUCTS_BY_TYPE_QUERY, variables: { first, query: `product_type:"${productType}"` } });
+
+  return data.products.edges.map((edge) => edge.node);
 }
 
 export async function getProduct(handle: string): Promise<ShopifyProductDetail | null> {

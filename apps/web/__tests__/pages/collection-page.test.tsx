@@ -4,6 +4,7 @@ import CollectionPage from "@/app/search/[collection]/page";
 
 jest.mock("@/lib/shopify", () => ({
   getCollectionProducts: jest.fn(),
+  getProductsByType: jest.fn(),
   isShopifyConfigured: jest.fn(() => true),
 }));
 
@@ -12,9 +13,10 @@ jest.mock("@/components/CartButton", () => ({
   default: () => null,
 }));
 
-import { getCollectionProducts, isShopifyConfigured } from "@/lib/shopify";
+import { getCollectionProducts, getProductsByType, isShopifyConfigured } from "@/lib/shopify";
 
 const mockGetCollection = getCollectionProducts as jest.Mock;
+const mockGetProductsByType = getProductsByType as jest.Mock;
 const mockIsConfigured = isShopifyConfigured as jest.Mock;
 
 const mockProduct = {
@@ -42,6 +44,7 @@ describe("CollectionPage", () => {
     jest.clearAllMocks();
     mockIsConfigured.mockReturnValue(true);
     mockGetCollection.mockResolvedValue([]);
+    mockGetProductsByType.mockResolvedValue([]);
   });
 
   it("renders the collection label as a heading", async () => {
@@ -92,4 +95,35 @@ describe("CollectionPage", () => {
     expect(screen.getByText(/no products found in this collection/i)).toBeInTheDocument();
     expect(mockGetCollection).not.toHaveBeenCalled();
   });
+
+  it("falls back to getProductsByType when getCollectionProducts returns empty", async () => {
+    mockGetCollection.mockResolvedValue([]);
+    mockGetProductsByType.mockResolvedValue([mockProduct]);
+    const page = await CollectionPage({ params: Promise.resolve({ collection: "olives" }) });
+    render(page);
+    expect(mockGetProductsByType).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("Kalamata Olives")).toBeInTheDocument();
+  });
+
+  it("does not call getProductsByType when getCollectionProducts returns products", async () => {
+    mockGetCollection.mockResolvedValue([mockProduct]);
+    const page = await CollectionPage({ params: Promise.resolve({ collection: "olives" }) });
+    render(page);
+    expect(mockGetProductsByType).not.toHaveBeenCalled();
+    expect(screen.getByText("Kalamata Olives")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["olives", "Olives"],
+    ["olive-oil", "Olive Oil"],
+    ["condiments-pastes", "Condiments & Pastes"],
+  ])(
+    "passes the correct product type to getProductsByType for the '%s' collection",
+    async (collection, expectedType) => {
+      mockGetCollection.mockResolvedValue([]);
+      mockGetProductsByType.mockResolvedValue([]);
+      await CollectionPage({ params: Promise.resolve({ collection }) });
+      expect(mockGetProductsByType).toHaveBeenCalledWith(expectedType);
+    }
+  );
 });

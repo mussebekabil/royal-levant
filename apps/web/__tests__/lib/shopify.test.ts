@@ -5,8 +5,8 @@
  * re-evaluated with the test-specific values.
  */
 
-import { shopifyFetch, getProducts, getCollectionProducts, getProduct } from "@/lib/shopify";
-import { PRODUCTS_QUERY, COLLECTION_PRODUCTS_QUERY, PRODUCT_QUERY } from "@/lib/queries";
+import { shopifyFetch, getProducts, getCollectionProducts, getProductsByType, getProduct } from "@/lib/shopify";
+import { PRODUCTS_QUERY, COLLECTION_PRODUCTS_QUERY, PRODUCTS_BY_TYPE_QUERY, PRODUCT_QUERY } from "@/lib/queries";
 
 const mockFetch = jest.fn();
 global.fetch = mockFetch;
@@ -214,6 +214,53 @@ describe("getCollectionProducts", () => {
     expect(body.variables.handle).toBe("olive-oil");
     expect(body.variables.first).toBe(10);
     expect(body.query).toBe(COLLECTION_PRODUCTS_QUERY);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// getProductsByType
+// ---------------------------------------------------------------------------
+
+describe("getProductsByType", () => {
+  it("returns mapped product nodes matching the given product type", async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ data: { products: { edges: [{ node: mockProduct }] } } }),
+    });
+    const products = await getProductsByType("Olives");
+    expect(products).toHaveLength(1);
+    expect(products[0]).toEqual(mockProduct);
+  });
+
+  it("sends the correct query and type filter variable", async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ data: { products: { edges: [] } } }),
+    });
+    await getProductsByType("Olive Oil", 10);
+    const body = JSON.parse(mockFetch.mock.calls[0][1].body);
+    expect(body.query).toBe(PRODUCTS_BY_TYPE_QUERY);
+    expect(body.variables.query).toBe('product_type:"Olive Oil"');
+    expect(body.variables.first).toBe(10);
+  });
+
+  it("uses 24 as the default first value", async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ data: { products: { edges: [] } } }),
+    });
+    await getProductsByType("Olives");
+    const body = JSON.parse(mockFetch.mock.calls[0][1].body);
+    expect(body.variables.first).toBe(24);
+  });
+
+  it("returns an empty array when no products match the type", async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ data: { products: { edges: [] } } }),
+    });
+    const products = await getProductsByType("Spices");
+    expect(products).toEqual([]);
   });
 });
 
