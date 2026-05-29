@@ -1,4 +1,4 @@
-import { PRODUCTS_QUERY, COLLECTION_PRODUCTS_QUERY } from "./queries";
+import { PRODUCTS_QUERY, COLLECTION_PRODUCTS_QUERY, PRODUCT_QUERY } from "./queries";
 
 const domain = process.env.SHOPIFY_STORE_DOMAIN;
 const accessToken = process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN;
@@ -18,6 +18,21 @@ export type ShopifyProduct = {
   priceRange: {
     minVariantPrice: { amount: string; currencyCode: string };
   };
+};
+
+export type ShopifyVariant = {
+  id: string;
+  availableForSale: boolean;
+  price: { amount: string; currencyCode: string };
+};
+
+export type ShopifyProductDetail = {
+  id: string;
+  title: string;
+  description: string;
+  handle: string;
+  images: { edges: Array<{ node: ShopifyImage }> };
+  variants: { edges: Array<{ node: ShopifyVariant }> };
 };
 
 type ShopifyFetchOptions = {
@@ -74,6 +89,13 @@ export async function getCollectionProducts(handle: string, first = 24): Promise
   }>({ query: COLLECTION_PRODUCTS_QUERY, variables: { handle, first } });
 
   return data.collection?.products.edges.map((edge) => edge.node) ?? [];
+}
+
+export async function getProduct(handle: string): Promise<ShopifyProductDetail | null> {
+  const data = await shopifyFetch<{
+    product: ShopifyProductDetail | null;
+  }>({ query: PRODUCT_QUERY, variables: { handle } });
+  return data.product;
 }
 
 export function isShopifyConfigured(): boolean {

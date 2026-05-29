@@ -5,8 +5,8 @@
  * re-evaluated with the test-specific values.
  */
 
-import { shopifyFetch, getProducts, getCollectionProducts } from "@/lib/shopify";
-import { PRODUCTS_QUERY, COLLECTION_PRODUCTS_QUERY } from "@/lib/queries";
+import { shopifyFetch, getProducts, getCollectionProducts, getProduct } from "@/lib/shopify";
+import { PRODUCTS_QUERY, COLLECTION_PRODUCTS_QUERY, PRODUCT_QUERY } from "@/lib/queries";
 
 const mockFetch = jest.fn();
 global.fetch = mockFetch;
@@ -214,5 +214,61 @@ describe("getCollectionProducts", () => {
     expect(body.variables.handle).toBe("olive-oil");
     expect(body.variables.first).toBe(10);
     expect(body.query).toBe(COLLECTION_PRODUCTS_QUERY);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// getProduct
+// ---------------------------------------------------------------------------
+
+const mockProductDetail = {
+  id: "gid://shopify/Product/1",
+  title: "Black Olives",
+  description: "Rich, brined black olives.",
+  handle: "black-olives",
+  images: {
+    edges: [{ node: { url: "https://cdn.shopify.com/black-olives.jpg", altText: "Black Olives" } }],
+  },
+  variants: {
+    edges: [
+      {
+        node: {
+          id: "gid://shopify/ProductVariant/1",
+          availableForSale: true,
+          price: { amount: "9.99", currencyCode: "USD" },
+        },
+      },
+    ],
+  },
+};
+
+describe("getProduct", () => {
+  it("returns the product when found", async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ data: { product: mockProductDetail } }),
+    });
+    const product = await getProduct("black-olives");
+    expect(product).toEqual(mockProductDetail);
+  });
+
+  it("returns null when the handle is not found", async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ data: { product: null } }),
+    });
+    const product = await getProduct("unknown-handle");
+    expect(product).toBeNull();
+  });
+
+  it("sends the correct handle variable and query", async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ data: { product: mockProductDetail } }),
+    });
+    await getProduct("black-olives");
+    const body = JSON.parse(mockFetch.mock.calls[0][1].body);
+    expect(body.variables.handle).toBe("black-olives");
+    expect(body.query).toBe(PRODUCT_QUERY);
   });
 });
