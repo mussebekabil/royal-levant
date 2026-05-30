@@ -15,7 +15,7 @@ export default function CategoryNav() {
           <li key={href}>
             <Link
               href={href}
-              className="px-4 py-1.5 text-sm tracking-wide text-gold/70 hover:text-gold transition-colors rounded-sm hover:bg-gold/5"
+              className="px-6 py-1.5 text-sm tracking-wide text-gold/70 hover:text-gold transition-colors rounded-sm hover:bg-gold/5"
             >
               {label}
             </Link>

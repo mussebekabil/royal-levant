@@ -56,7 +56,7 @@ export default async function ProductPage({
 
             <div className="w-full md:w-1/2 flex flex-col gap-6">
               <h1
-                className="text-gradient-title font-pinyon"
+                className="text-gradient-title font-semibold"
                 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', lineHeight: 1.2 }}
               >
                 {product.title}

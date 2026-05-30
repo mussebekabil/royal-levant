@@ -30,7 +30,7 @@ export default function ProductCard({ product }: { product: ShopifyProduct }) {
           <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-card-bg to-transparent" />
         </div>
         <div className="flex flex-col gap-1 px-4 py-4">
-          <h3 className="font-semibold text-gold tracking-wide">{product.title}</h3>
+          <h3 className="font-semibold text-gradient-title tracking-wide">{product.title}</h3>
           <p className="text-sm" style={{ color: "rgba(180,131,43,0.65)" }}>{price}</p>
         </div>
         <div className="mt-auto h-px mx-4 mb-4 bg-gradient-to-r from-transparent via-gold/30 to-transparent transition-all duration-300 group-hover:via-gold/60" />

@@ -56,7 +56,7 @@ export default function CartDrawer() {
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4" style={{ borderBottom: '1px solid rgba(180,131,43,0.2)' }}>
-          <h2 className="text-gold font-semibold tracking-wide text-lg">Your Cart</h2>
+          <h2 className="text-gradient-title font-semibold tracking-wide text-lg">Your Cart</h2>
           <button
             onClick={closeCart}
             aria-label="Close cart"
