@@ -32,6 +32,7 @@ export type ShopifyProduct = {
 
 export type ShopifyVariant = {
   id: string;
+  title: string;
   availableForSale: boolean;
   price: { amount: string; currencyCode: string };
 };

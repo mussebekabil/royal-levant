@@ -95,7 +95,7 @@ describe('CartDrawer', () => {
       defaultContext({ cart: { ...mockCart, lines: { edges: [] } }, itemCount: 0 })
     );
     render(<CartDrawer />);
-    expect(screen.getByText(/your cart is empty/i)).toBeInTheDocument();
+    expect(screen.getByText(/your pantry is empty/i)).toBeInTheDocument();
   });
 
   it('shows shop link in empty state', () => {
@@ -159,7 +159,6 @@ describe('CartDrawer', () => {
       mockUseCart.mockReturnValue(defaultContext());
       render(<CartDrawer />);
       const link = screen.getByRole('link', { name: /proceed to checkout/i });
-      // Must be a plain <a> so the browser performs a full navigation to Shopify
       expect(link.tagName).toBe('A');
       expect(link).toHaveAttribute('href', mockCart.checkoutUrl);
     });

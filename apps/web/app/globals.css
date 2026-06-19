@@ -1,40 +1,79 @@
 @import "tailwindcss";
 
-@theme {
-  --color-brand-green: #000000;
-  --color-card-bg: #191919;
-  --color-gold: #b4832b;
-  --color-gold-light: #e7aa51;
-  --color-gold-bright: #ffe499;
-  --color-gold-dark: #8d5a1b;
-  --color-gold-medium: #ac7031;
-
-  --font-pinyon: var(--font-pinyon-script), cursive;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-}
+/*
+ * Royal Levant — Editorial design system.
+ * Palette: warm beige background, near-black ink, antique gold for titles + accents.
+ * Type: Playfair Display (serif display), Inter (sans body), JetBrains Mono (technical labels).
+ */
 
 :root {
-  --gradient-title: linear-gradient(
-    180deg,
-    #e7aa51 20%,
-    #ffe499 40%,
-    #8d5a1b 60%,
-    #e7aa51 80%,
-    #ac7031 90%
-  );
+  --radius: 0.125rem;
+
+  --background: oklch(0.935 0.025 85);
+  --background-soft: oklch(0.955 0.018 85);
+  --foreground: oklch(0.18 0.005 80);
+  --foreground-soft: oklch(0.18 0.005 80 / 0.55);
+  --gold: oklch(0.74 0.115 80);
+  --gold-deep: oklch(0.62 0.13 75);
+  --border: oklch(0.18 0.005 80 / 0.12);
+  --rule: oklch(0.18 0.005 80 / 0.85);
+
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --muted: var(--background-soft);
+  --muted-foreground: var(--foreground-soft);
+  --accent: var(--gold);
 }
 
-@layer utilities {
-  .text-gradient-title {
-    background: var(--gradient-title);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+@theme inline {
+  --color-background: var(--background);
+  --color-background-soft: var(--background-soft);
+  --color-foreground: var(--foreground);
+  --color-foreground-soft: var(--foreground-soft);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-border: var(--border);
+  --color-rule: var(--rule);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes rl-slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@utility animate-reveal {
+  animation: rl-slide-up 0.9s var(--ease-out-expo) both;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { font-family: var(--font-sans); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-}
-
-body {
-  background-color: #000000;
-  color: #b4832b;
-  font-family: var(--font-sans);
+  ::selection { background: var(--color-gold); color: var(--color-background); }
 }

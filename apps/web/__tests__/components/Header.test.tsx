@@ -9,24 +9,13 @@ jest.mock("@/components/CartButton", () => ({
 describe("Header", () => {
   it("renders the Royal Levant brand name", () => {
     render(<Header />);
-    expect(screen.getByRole("heading", { name: "Royal Levant" })).toBeInTheDocument();
+    expect(screen.getByText("Royal Levant")).toBeInTheDocument();
   });
 
-  it("renders the brand tagline", () => {
+  it("renders a link to the home page with the brand name", () => {
     render(<Header />);
-    expect(screen.getByText(/authentic levantine flavours/i)).toBeInTheDocument();
-  });
-
-  it("renders a link to the phone number", () => {
-    render(<Header />);
-    const phoneLink = screen.getByRole("link", { name: /714-722-5930/i });
-    expect(phoneLink).toHaveAttribute("href", "tel:7147225930");
-  });
-
-  it("renders a link to the email address", () => {
-    render(<Header />);
-    const mailLink = screen.getByRole("link", { name: /info@royallevant\.com/i });
-    expect(mailLink).toHaveAttribute("href", "mailto:info@royallevant.com");
+    const brandLinks = screen.getAllByRole("link", { name: /royal levant/i });
+    expect(brandLinks.length).toBeGreaterThan(0);
   });
 
   it("renders the cart button", () => {
@@ -37,5 +26,21 @@ describe("Header", () => {
   it("renders the category navigation", () => {
     render(<Header />);
     expect(screen.getByRole("navigation")).toBeInTheDocument();
+  });
+
+  it("renders pantry and provenance navigation links", () => {
+    render(<Header />);
+    expect(screen.getByRole("link", { name: /pantry/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /provenance/i })).toBeInTheDocument();
+  });
+
+  it("links Pantry to /#pantry", () => {
+    render(<Header />);
+    expect(screen.getByRole("link", { name: /pantry/i })).toHaveAttribute("href", "/#pantry");
+  });
+
+  it("links Provenance to /#provenance", () => {
+    render(<Header />);
+    expect(screen.getByRole("link", { name: /provenance/i })).toHaveAttribute("href", "/#provenance");
   });
 });

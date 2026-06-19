@@ -38,22 +38,24 @@ export default async function CollectionPage({
   return (
     <>
       <Header />
-      <main className="flex flex-col flex-1 items-center">
-        <section className="w-full max-w-6xl px-4 md:px-8 py-12">
-          <h2
-            className="text-gradient-title font-pinyon text-center mb-10"
-            style={{ fontSize: "clamp(2rem, 6vw, 3.5rem)", lineHeight: 1.3 }}
-          >
-            {label}
-          </h2>
+      <main className="flex flex-col flex-1">
+        <section className="py-24 px-6 md:px-10">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 border-b border-rule pb-4 gap-4">
+            <h2 className="font-display text-4xl md:text-5xl text-gold italic">{label}</h2>
+            {products.length > 0 && (
+              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground-soft mb-1">
+                {String(products.length).padStart(2, "0")} products
+              </div>
+            )}
+          </div>
           {products.length === 0 ? (
-            <p className="text-center py-16" style={{ color: "rgba(180,131,43,0.5)" }}>
+            <p className="text-center py-16 text-foreground-soft">
               No products found in this collection.
             </p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-16">
+              {products.map((product, i) => (
+                <ProductCard key={product.id} product={product} index={i} />
               ))}
             </div>
           )}

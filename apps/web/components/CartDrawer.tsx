@@ -1,184 +1,191 @@
 'use client';
 
-import { useTransition } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useTransition } from 'react';
 import { useCart } from '@/components/CartContext';
 import { updateCartItemQuantity, removeCartItem } from '@/app/actions/cart';
+import type { CartLineItem } from '@/lib/shopify';
 
 export default function CartDrawer() {
   const { cart, setCart, isOpen, closeCart } = useCart();
   const [isPending, startTransition] = useTransition();
 
-  const lineItems = cart?.lines.edges.map(({ node }) => node) ?? [];
-  const subtotal = cart?.cost.subtotalAmount;
-  const currencyCode = subtotal?.currencyCode ?? 'USD';
-
-  function formatPrice(amount: string, currency: string) {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(parseFloat(amount));
-  }
-
-  function handleQuantityChange(lineId: string, quantity: number) {
-    if (quantity < 1) return;
-    startTransition(async () => {
-      const updated = await updateCartItemQuantity(lineId, quantity);
-      setCart(updated);
-    });
-  }
-
-  function handleRemove(lineId: string) {
-    startTransition(async () => {
-      const updated = await removeCartItem(lineId);
-      setCart(updated);
-    });
-  }
+  const lines = cart?.lines.edges.map((e) => e.node) ?? [];
+  const subtotal = cart?.cost.subtotalAmount
+    ? new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: cart.cost.subtotalAmount.currencyCode,
+      }).format(Number(cart.cost.subtotalAmount.amount))
+    : null;
 
   return (
     <>
-      {/* Backdrop */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/60 z-40"
-          onClick={closeCart}
           aria-hidden="true"
+          onClick={closeCart}
+          className="fixed inset-0 bg-foreground/30 backdrop-blur-sm z-40"
         />
       )}
-
-      {/* Drawer */}
-      <div
+      <aside
         role="dialog"
         aria-label="Shopping cart"
         aria-modal="true"
-        className={`fixed top-0 right-0 h-full w-full max-w-md z-50 flex flex-col transition-transform duration-300 ease-in-out ${
-          isOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`fixed top-0 right-0 h-full w-full max-w-md bg-background flex flex-col shadow-2xl border-l border-border z-50 transition-transform duration-300 ease-in-out ${
+          isOpen ? 'translate-x-0 animate-reveal' : 'translate-x-full'
         }`}
-        style={{ background: '#111', borderLeft: '1px solid rgba(180,131,43,0.2)' }}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4" style={{ borderBottom: '1px solid rgba(180,131,43,0.2)' }}>
-          <h2 className="text-gradient-title font-semibold tracking-wide text-lg">Your Cart</h2>
+        <div className="flex justify-between items-center p-8 border-b border-border">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground-soft mb-1">
+              ── Your Pantry
+            </p>
+            <h2 className="font-display text-2xl italic text-gold">Your Selection</h2>
+          </div>
           <button
             onClick={closeCart}
             aria-label="Close cart"
-            className="text-gold/60 hover:text-gold transition-colors p-1"
+            className="text-[10px] uppercase tracking-[0.25em] hover:text-gold transition-colors"
           >
-            <CloseIcon />
+            Close
           </button>
         </div>
 
-        {/* Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-4">
-          {lineItems.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
-              <p className="text-gold/60 text-sm">Your cart is empty.</p>
+        <div className="flex-1 overflow-y-auto p-8 space-y-8 no-scrollbar">
+          {lines.length === 0 ? (
+            <div className="text-center py-16">
+              <p className="text-foreground-soft text-sm mb-4">Your pantry is empty.</p>
               <Link
                 href="/"
                 onClick={closeCart}
-                className="text-gold underline underline-offset-4 text-sm hover:text-gold-light transition-colors"
+                className="text-[10px] uppercase tracking-[0.25em] hover:text-gold transition-colors underline underline-offset-4"
               >
                 Continue shopping
               </Link>
             </div>
           ) : (
-            <ul className="flex flex-col gap-6">
-              {lineItems.map((item) => (
-                <li key={item.id} className="flex gap-4">
-                  {/* Image */}
-                  <div className="relative w-20 h-20 shrink-0 rounded-sm overflow-hidden bg-black/40">
-                    {item.merchandise.image ? (
-                      <Image
-                        src={item.merchandise.image.url}
-                        alt={item.merchandise.image.altText ?? item.merchandise.product.title}
-                        fill
-                        className="object-cover"
-                        sizes="80px"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-black/40" />
-                    )}
-                  </div>
-
-                  {/* Details */}
-                  <div className="flex-1 flex flex-col gap-1 min-w-0">
-                    <p className="text-gold text-sm font-medium leading-tight truncate">
-                      {item.merchandise.product.title}
-                    </p>
-                    {item.merchandise.title !== 'Default Title' && (
-                      <p className="text-gold/50 text-xs">{item.merchandise.title}</p>
-                    )}
-                    <p className="text-gold/70 text-xs">
-                      {formatPrice(item.merchandise.price.amount, currencyCode)}
-                    </p>
-
-                    {/* Quantity controls + remove */}
-                    <div className="flex items-center gap-3 mt-1">
-                      <div className="flex items-center gap-1">
-                        <button
-                          aria-label="Decrease quantity"
-                          onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
-                          disabled={isPending || item.quantity <= 1}
-                          className="w-6 h-6 flex items-center justify-center text-gold/70 hover:text-gold border border-gold/30 hover:border-gold/60 rounded-sm transition-colors disabled:opacity-40"
-                        >
-                          −
-                        </button>
-                        <span className="text-gold text-sm w-5 text-center">{item.quantity}</span>
-                        <button
-                          aria-label="Increase quantity"
-                          onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
-                          disabled={isPending}
-                          className="w-6 h-6 flex items-center justify-center text-gold/70 hover:text-gold border border-gold/30 hover:border-gold/60 rounded-sm transition-colors disabled:opacity-40"
-                        >
-                          +
-                        </button>
-                      </div>
-                      <button
-                        aria-label="Remove item"
-                        onClick={() => handleRemove(item.id)}
-                        disabled={isPending}
-                        className="text-gold/40 hover:text-gold/80 text-xs transition-colors disabled:opacity-40"
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Line total */}
-                  <p className="text-gold text-sm font-medium shrink-0">
-                    {formatPrice(item.cost.totalAmount.amount, currencyCode)}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            lines.map((line) => (
+              <CartItem
+                key={line.id}
+                line={line}
+                isPending={isPending}
+                onUpdate={(quantity) => {
+                  startTransition(async () => {
+                    const updated = await updateCartItemQuantity(line.id, quantity);
+                    setCart(updated);
+                  });
+                }}
+                onRemove={() => {
+                  startTransition(async () => {
+                    const updated = await removeCartItem(line.id);
+                    setCart(updated);
+                  });
+                }}
+              />
+            ))
           )}
         </div>
 
-        {/* Footer */}
-        {lineItems.length > 0 && (
-          <div className="px-6 py-4 flex flex-col gap-3" style={{ borderTop: '1px solid rgba(180,131,43,0.2)' }}>
-            <div className="flex justify-between items-center text-sm">
-              <span className="text-gold/70 uppercase tracking-wide text-xs">Subtotal</span>
-              <span className="text-gold font-semibold">
-                {subtotal ? formatPrice(subtotal.amount, currencyCode) : '—'}
-              </span>
+        {lines.length > 0 && (
+          <div className="p-8 border-t border-border bg-background-soft">
+            <div className="flex justify-between items-baseline mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground-soft">
+              <span>Subtotal</span>
+              <span>{subtotal ?? '—'}</span>
             </div>
-            <a
-              href={cart?.checkoutUrl}
-              className="block w-full text-center py-3 font-semibold tracking-wide rounded-sm transition-all duration-200 text-black"
-              style={{ background: 'linear-gradient(135deg, #e7aa51, #b4832b)' }}
-            >
-              Proceed to Checkout
-            </a>
+            <div className="flex justify-between items-baseline mb-6 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground-soft">
+              <span>Shipping</span>
+              <span>Calculated at checkout</span>
+            </div>
+            {cart?.checkoutUrl && (
+              <a
+                href={cart.checkoutUrl}
+                className="block w-full bg-foreground text-background text-center py-5 text-[10px] uppercase tracking-[0.3em] hover:bg-gold hover:text-foreground transition-colors"
+              >
+                Proceed to Checkout
+              </a>
+            )}
+            <p className="text-[10px] text-center font-mono uppercase tracking-[0.2em] text-foreground-soft mt-4">
+              Complimentary shipping on orders over $80
+            </p>
           </div>
         )}
-      </div>
+      </aside>
     </>
   );
 }
 
-function CloseIcon() {
+function CartItem({
+  line,
+  isPending,
+  onUpdate,
+  onRemove,
+}: {
+  line: CartLineItem;
+  isPending: boolean;
+  onUpdate: (quantity: number) => void;
+  onRemove: () => void;
+}) {
+  const price = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: line.cost.totalAmount.currencyCode,
+  }).format(Number(line.cost.totalAmount.amount));
+
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M18 6 6 18M6 6l12 12" />
-    </svg>
+    <div className="flex gap-4">
+      <div className="size-24 shrink-0 overflow-hidden bg-background-soft">
+        {line.merchandise.image ? (
+          <Image
+            src={line.merchandise.image.url}
+            alt={line.merchandise.image.altText ?? line.merchandise.product.title}
+            width={200}
+            height={200}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <div className="w-full h-full bg-background-soft" />
+        )}
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex justify-between items-start gap-3">
+          <h4 className="font-display text-base text-gold leading-tight">{line.merchandise.product.title}</h4>
+          <p className="font-mono text-xs whitespace-nowrap">{price}</p>
+        </div>
+        {line.merchandise.title !== 'Default Title' && (
+          <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-foreground-soft mt-1">
+            {line.merchandise.title}
+          </p>
+        )}
+        <div className="flex gap-5 mt-3 text-[10px] uppercase tracking-[0.2em]">
+          <button
+            aria-label="Remove item"
+            onClick={onRemove}
+            disabled={isPending}
+            className="underline underline-offset-4 hover:text-gold disabled:opacity-50"
+          >
+            Remove
+          </button>
+          <div className="flex items-center gap-2">
+            <button
+              aria-label="Decrease quantity"
+              onClick={() => line.quantity > 1 && onUpdate(line.quantity - 1)}
+              disabled={isPending || line.quantity <= 1}
+              className="hover:text-gold disabled:opacity-50"
+            >
+              −
+            </button>
+            <span>{line.quantity}</span>
+            <button
+              aria-label="Increase quantity"
+              onClick={() => onUpdate(line.quantity + 1)}
+              disabled={isPending}
+              className="hover:text-gold disabled:opacity-50"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

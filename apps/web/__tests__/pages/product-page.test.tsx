@@ -3,6 +3,7 @@ import ProductPage from "@/app/product/[handle]/page";
 
 jest.mock("@/lib/shopify", () => ({
   getProduct: jest.fn(),
+  getProducts: jest.fn(() => Promise.resolve([])),
   isShopifyConfigured: jest.fn(() => true),
 }));
 
@@ -92,10 +93,10 @@ describe("ProductPage", () => {
     expect(screen.getByAltText("Olive Oil")).toBeInTheDocument();
   });
 
-  it("shows Add to Cart button when product is in stock", async () => {
+  it("shows Add to Pantry button when product is in stock", async () => {
     const page = await ProductPage({ params: paramsFor("extra-virgin-olive-oil") });
     render(page);
-    const btn = screen.getByRole("button", { name: /add to cart/i });
+    const btn = screen.getByRole("button", { name: /add to pantry/i });
     expect(btn).toBeInTheDocument();
     expect(btn).not.toBeDisabled();
   });
@@ -147,10 +148,10 @@ describe("ProductPage", () => {
     expect(mockGetProduct).not.toHaveBeenCalled();
   });
 
-  it("renders the Header and Footer", async () => {
+  it("renders the Header and product page footer", async () => {
     const page = await ProductPage({ params: paramsFor("extra-virgin-olive-oil") });
     render(page);
-    expect(screen.getByRole("heading", { name: "Royal Levant" })).toBeInTheDocument();
-    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+    expect(screen.getByText("Royal Levant")).toBeInTheDocument();
+    expect(screen.getByText(/return to pantry/i)).toBeInTheDocument();
   });
 });

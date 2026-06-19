@@ -28,7 +28,7 @@ describe('CartButton', () => {
     expect(screen.getByRole('button', { name: /shopping cart/i })).toBeInTheDocument();
   });
 
-  it('shows the item count badge', () => {
+  it('shows the item count in the button label', () => {
     mockUseCart.mockReturnValue({
       cart: null,
       setCart: jest.fn(),
@@ -38,7 +38,7 @@ describe('CartButton', () => {
       itemCount: 3,
     });
     render(<CartButton />);
-    expect(screen.getByText('3')).toBeInTheDocument();
+    expect(screen.getByText(/cart \(3\)/i)).toBeInTheDocument();
   });
 
   it('calls openCart when clicked', () => {
@@ -47,8 +47,8 @@ describe('CartButton', () => {
     expect(openCart).toHaveBeenCalledTimes(1);
   });
 
-  it('shows 0 badge when cart is empty', () => {
+  it('shows 0 count when cart is empty', () => {
     render(<CartButton />);
-    expect(screen.getByText('0')).toBeInTheDocument();
+    expect(screen.getByText(/cart \(0\)/i)).toBeInTheDocument();
   });
 });

@@ -3,6 +3,7 @@ import Home from "@/app/page";
 
 jest.mock("@/lib/shopify", () => ({
   getProducts: jest.fn(),
+  getProduct: jest.fn(() => Promise.resolve(null)),
   isShopifyConfigured: jest.fn(() => true),
 }));
 
@@ -11,9 +12,16 @@ jest.mock("@/components/CartButton", () => ({
   default: () => null,
 }));
 
-import { getProducts, isShopifyConfigured } from "@/lib/shopify";
+jest.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(),
+  useRouter: () => ({ push: jest.fn() }),
+  usePathname: () => "/",
+}));
+
+import { getProducts, getProduct, isShopifyConfigured } from "@/lib/shopify";
 
 const mockGetProducts = getProducts as jest.Mock;
+const mockGetProduct = getProduct as jest.Mock;
 const mockIsConfigured = isShopifyConfigured as jest.Mock;
 
 const mockProduct = {
@@ -30,6 +38,7 @@ describe("Home page", () => {
     jest.clearAllMocks();
     mockIsConfigured.mockReturnValue(true);
     mockGetProducts.mockResolvedValue([]);
+    mockGetProduct.mockResolvedValue(null);
   });
 
   it("renders the Hero section", async () => {
@@ -69,6 +78,7 @@ describe("Home page", () => {
     const page = await Home();
     render(page);
     expect(mockGetProducts).not.toHaveBeenCalled();
+    expect(mockGetProduct).not.toHaveBeenCalled();
     expect(screen.getByText(/no products available/i)).toBeInTheDocument();
   });
 });

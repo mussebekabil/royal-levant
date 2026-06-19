@@ -10,9 +10,9 @@ describe("CategoryNav", () => {
     expect(screen.getByRole("link", { name: "Condiments & Pastes" })).toBeInTheDocument();
   });
 
-  it("links All Products to the home page", () => {
+  it("links All Products to the full pantry view", () => {
     render(<CategoryNav />);
-    expect(screen.getByRole("link", { name: "All Products" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "All Products" })).toHaveAttribute("href", "/?showAll=1#pantry");
   });
 
   it("links Olives to /search/olives", () => {

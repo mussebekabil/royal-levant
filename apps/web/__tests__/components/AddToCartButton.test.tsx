@@ -31,9 +31,9 @@ describe("AddToCartButton", () => {
     });
   });
 
-  it("renders 'Add to Cart' when the product is available", () => {
+  it("renders 'Add to Pantry' when the product is available", () => {
     render(<AddToCartButton variantId="var-1" availableForSale={true} />);
-    expect(screen.getByRole("button", { name: /add to cart/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /add to pantry/i })).toBeInTheDocument();
   });
 
   it("button is enabled when product is available for sale", () => {
@@ -41,7 +41,7 @@ describe("AddToCartButton", () => {
     expect(screen.getByRole("button")).not.toBeDisabled();
   });
 
-  it("renders 'Out of stock' when the product is unavailable", () => {
+  it("renders 'Out of Stock' when the product is unavailable", () => {
     render(<AddToCartButton variantId="var-1" availableForSale={false} />);
     expect(screen.getByRole("button", { name: /out of stock/i })).toBeInTheDocument();
   });
