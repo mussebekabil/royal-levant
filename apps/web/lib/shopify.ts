@@ -44,6 +44,7 @@ export type ShopifyProductDetail = {
   handle: string;
   images: { edges: Array<{ node: ShopifyImage }> };
   variants: { edges: Array<{ node: ShopifyVariant }> };
+  metafields: Array<{ key: string; value: string } | null>;
 };
 
 type ShopifyFetchOptions = {

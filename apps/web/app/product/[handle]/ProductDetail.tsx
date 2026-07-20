@@ -22,18 +22,21 @@ export default function ProductDetail({ product }: { product: ShopifyProductDeta
   const detailImage1 = images[1];
   const detailImage2 = images[2];
 
+  const metafield = (key: string) =>
+    product.metafields?.find((m) => m?.key === key)?.value ?? null;
+
   const accordionSections = [
     {
       label: 'Tasting Notes',
-      body: product.description || 'Cold-pressed within hours of harvest from centuries-old groves. Grassy on the nose, peppery on the finish.',
+      body: product.description,
     },
     {
       label: 'Origin & Harvest',
-      body: 'Sourced from family terraces dry-farmed on limestone soil. Harvested by hand at peak ripeness and cold-extracted under 24 hours to preserve polyphenols.',
+      body: metafield('origin_harvest'),
     },
     {
       label: 'Shipping & Care',
-      body: 'Shipped from our London studio in protective packaging. Complimentary delivery on orders over $80.',
+      body: metafield('shipping_care'),
     },
   ];
 

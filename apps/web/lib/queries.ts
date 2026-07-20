@@ -55,6 +55,13 @@ export const PRODUCT_QUERY = `
           }
         }
       }
+      metafields(identifiers: [
+        { namespace: "custom", key: "origin_harvest" },
+        { namespace: "custom", key: "shipping_care" }
+      ]) {
+        key
+        value
+      }
     }
   }
 `;
