@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import PantryGrid from "@/components/PantryGrid";
+import ProvenanceAccordion from "@/components/ProvenanceAccordion";
 import { getProducts, getProduct, isShopifyConfigured } from "@/lib/shopify";
 
 export default async function Home() {
@@ -13,6 +14,12 @@ export default async function Home() {
   const [allProducts, featuredProduct] = isConfigured
     ? await Promise.all([getProducts(24), getProduct('olive-oil-3l')])
     : [[], null];
+
+  const OLIVE_OIL_HANDLES = ['olive-oil-3l', 'olive-oil-5l', 'olive-oil-16l'];
+  const sortedProducts = [
+    ...allProducts.filter((p) => OLIVE_OIL_HANDLES.includes(p.handle)),
+    ...allProducts.filter((p) => !OLIVE_OIL_HANDLES.includes(p.handle)),
+  ];
 
   const featuredImage = featuredProduct?.images.edges[0]?.node ?? null;
   const featuredVariant = featuredProduct?.variants.edges[0]?.node ?? null;
@@ -44,7 +51,7 @@ export default async function Home() {
             </div>
           </div>
           <Suspense fallback={null}>
-            <PantryGrid allProducts={allProducts} />
+            <PantryGrid allProducts={sortedProducts} />
           </Suspense>
         </section>
 
@@ -118,11 +125,11 @@ export default async function Home() {
                       Format
                     </label>
                     <div className="flex flex-wrap gap-3">
-                      {["500 ml", "750 ml", "Tin · 3 L"].map((v, i) => (
+                      {OLIVE_OIL_HANDLES.map((v, i) => (
                         <span
                           key={v}
                           className={`px-6 py-2.5 border text-[10px] uppercase tracking-[0.2em] font-mono ${
-                            i === 2
+                            v === "olive-oil-3l"
                               ? "border-gold text-gold"
                               : "border-background/20 text-background/50"
                           }`}
@@ -142,17 +149,13 @@ export default async function Home() {
                 </div>
               </div>
 
-              <div className="mt-16 pt-12 border-t border-background/10">
-                {["Tasting Notes", "Origin & Harvest", "Shipping & Care"].map((label) => (
-                  <div
-                    key={label}
-                    className="flex justify-between items-center py-4 border-b border-background/5"
-                  >
-                    <span className="text-xs uppercase tracking-[0.2em]">{label}</span>
-                    <span className="font-mono text-base text-gold">+</span>
-                  </div>
-                ))}
-              </div>
+              <ProvenanceAccordion
+                sections={[
+                  { label: 'Tasting Notes', body: featuredProduct?.description ?? null },
+                  { label: 'Origin & Harvest', body: featuredProduct?.metafields?.find((m) => m?.key === 'origin_harvest')?.value ?? null },
+                  { label: 'Shipping & Care', body: featuredProduct?.metafields?.find((m) => m?.key === 'shipping_care')?.value ?? null },
+                ]}
+              />
             </div>
           </div>
         </section>
