@@ -1,9 +1,11 @@
 import Link from "next/link";
 import CartButton from "@/components/CartButton";
 import CategoryNav from "@/components/CategoryNav";
+import PromoBanner from "@/components/PromoBanner";
 
 export default function Header() {
   return (
+    <>
     <header className="sticky top-0 z-40 w-full bg-background/85 backdrop-blur-md border-b border-border">
       <div className="px-6 md:px-10 py-4 flex justify-between items-center relative">
         <div className="flex gap-6 md:gap-8 items-center text-[10px] font-medium uppercase tracking-[0.22em]">
@@ -24,5 +26,7 @@ export default function Header() {
       </div>
       <CategoryNav />
     </header>
+    <PromoBanner />
+    </>
   );
 }

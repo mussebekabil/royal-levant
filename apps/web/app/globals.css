@@ -77,3 +77,29 @@
   }
   ::selection { background: var(--color-gold); color: var(--color-background); }
 }
+
+@keyframes rl-shimmer {
+  from { background-position: 200% center; }
+  to { background-position: -200% center; }
+}
+
+@keyframes rl-pulse-soft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@utility animate-shimmer {
+  background-size: 200% auto;
+  animation: rl-shimmer 4s linear infinite;
+}
+
+@utility animate-pulse-soft {
+  animation: rl-pulse-soft 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer,
+  .animate-pulse-soft {
+    animation: none;
+  }
+}
