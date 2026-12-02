@@ -26,7 +26,7 @@ export default function Header() {
       </div>
       <CategoryNav />
     </header>
-    <PromoBanner />
+    {/* <PromoBanner /> */}
     </>
   );
 }
